@@ -1,24 +1,19 @@
-import {
-  BarChart3,
-  Building2,
-  CalendarCheck,
-  Check,
-  ChevronRight,
-  type LucideIcon,
-  MessageCircle,
-  PhoneCall,
-  Repeat,
-  X,
-} from 'lucide-react';
+import { Check, ChevronRight, X } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CTASection } from '@/components/home/CTASection';
+import { MissedCallCalculator } from '@/components/modules/MissedCallCalculator';
+import { ModuleVisual } from '@/components/modules/ModuleVisual';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
+import { JsonLd } from '@/components/seo/StructuredData';
+import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { SectionWrapper } from '@/components/shared/SectionWrapper';
+import { ALL_MODULES, MODULE_GROUPS, moduleHref } from '@/lib/modules';
+import { absoluteUrl, cn } from '@/lib/utils';
 
-const SERVICES_TITLE = 'AI Call Recovery & WhatsApp Automation';
+const SERVICES_TITLE = 'Clinic Management Software & AI Receptionist';
 const SERVICES_DESCRIPTION =
-  'Six services for Indian clinics: AI call recovery for doctors, WhatsApp automation for clinics, booking links, follow-up journeys, analytics, multi-clinic ops.';
+  'Twelve services for Indian clinics and hospitals: AI receptionist, smart queue, WhatsApp automation, patient records, billing, inventory, staff, analytics and marketing.';
 
 export const metadata: Metadata = {
   title: SERVICES_TITLE,
@@ -37,83 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-type Service = {
-  title: string;
-  tagline: string;
-  body: string;
-  benefits: readonly string[];
-  Icon: LucideIcon;
-};
-
-const SERVICES: readonly Service[] = [
-  {
-    title: 'Missed Call Recovery',
-    tagline: 'The core engine',
-    body: 'Every call your front desk misses is intercepted in under 3 seconds. The patient gets a personalised WhatsApp with your clinic name, the doctor, and a one-tap booking link — before they scroll to a competitor.',
-    benefits: [
-      'Works with any phone system — landline, VoIP, mobile',
-      'Response fired in under 30 seconds, 24/7',
-      'No hardware, no new app for your staff',
-    ],
-    Icon: PhoneCall,
-  },
-  {
-    title: 'WhatsApp Auto-Reply',
-    tagline: 'Conversation that converts',
-    body: 'Meta-verified templates across 12 languages — the major Indian languages and Indian English. Messages match the patient — not the clinic owner. 94% open rate within 2 minutes.',
-    benefits: [
-      'Official Meta Business API — zero compliance risk',
-      '12 Indian languages out of the box',
-      'Clinic-specific tone, doctor names, CTAs',
-    ],
-    Icon: MessageCircle,
-  },
-  {
-    title: 'Appointment Booking Links',
-    tagline: 'One tap, booked slot',
-    body: 'Smart scheduling links that sync with Google Calendar, iCal, Practo, or your HMS. Patients pick a time, you get a confirmed slot — no back-and-forth DMs, no phone tag.',
-    benefits: [
-      'Google Calendar, iCal, Outlook, Practo sync',
-      'Doctor-specific availability rules',
-      'Confirmation + reminder automation built in',
-    ],
-    Icon: CalendarCheck,
-  },
-  {
-    title: 'Follow-up Sequences',
-    tagline: 'Nurture without spam',
-    body: 'A 4-touchpoint WhatsApp journey for every missed call: initial recovery, 24-hour nudge, 72-hour re-engagement with a new angle, 7-day final check-in. After that — archived. No burn-out, no reputation damage.',
-    benefits: [
-      '4 touchpoints over 7 days — then stop',
-      'A/B test message angles per sequence',
-      'Auto-pause when patient books or replies',
-    ],
-    Icon: Repeat,
-  },
-  {
-    title: 'Analytics Dashboard',
-    tagline: 'What Engageo saved you — in numbers',
-    body: 'Real-time ledger: every call, every recovery, every booking, every rupee. Weekly email summary. Monthly deep-dive: trends, conversion by doctor, hour-of-day heatmap.',
-    benefits: [
-      'Live call + recovery + revenue ledger',
-      'Weekly summary email, Monday 8am IST',
-      'Per-doctor conversion and hour heatmap',
-    ],
-    Icon: BarChart3,
-  },
-  {
-    title: 'Multi-Clinic Management',
-    tagline: 'One dashboard, every location',
-    body: 'Run 2 branches or 20. Central control of templates, doctor rosters, and routing rules — plus per-location performance views. Built for expanding chains.',
-    benefits: [
-      'Unified dashboard across all locations',
-      'Per-branch templates + doctor routing',
-      'Role-based access for local managers',
-    ],
-    Icon: Building2,
-  },
-];
-
 type ComparisonRow = {
   label: string;
   without: string;
@@ -122,39 +40,39 @@ type ComparisonRow = {
 
 const COMPARISON: readonly ComparisonRow[] = [
   {
-    label: 'Missed call at 8:47 PM',
-    without: 'Patient leaves voicemail, forgets by morning',
-    with: 'WhatsApp fires in 28 seconds with booking link',
+    label: 'A call at 8:47 PM',
+    without: 'Rings out. The patient tries another clinic.',
+    with: 'Ritu answers and books the appointment.',
   },
   {
-    label: 'Response time',
-    without: '6–48 hours (when staff gets to it)',
-    with: 'Under 30 seconds, 24/7/365',
+    label: 'The waiting room',
+    without: 'Paper tokens and “how much longer?”',
+    with: 'Patients wait at home and leave when Engageo tells them to.',
   },
   {
-    label: 'Language support',
-    without: 'Whatever your receptionist speaks',
-    with: '12 Indian languages, patient-matched',
+    label: 'A returning patient',
+    without: 'Someone searches for the old file.',
+    with: 'History, reports and prescriptions open together.',
   },
   {
-    label: 'Follow-up on no-reply',
-    without: 'None — the lead is lost',
-    with: '4 touchpoints over 7 days, then archived',
+    label: 'A missed appointment',
+    without: 'The slot is empty and nobody follows up.',
+    with: 'A WhatsApp message offers a new time.',
   },
   {
-    label: 'Visibility into lost revenue',
-    without: 'You guess. Maybe ₹2L? ₹4L?',
-    with: 'Live ledger — down to the rupee',
+    label: 'Unpaid bills',
+    without: 'Written in a register, easy to forget.',
+    with: 'Listed as outstanding dues until they are paid.',
   },
   {
-    label: 'Front desk bandwidth',
-    without: 'Juggling calls + walk-ins + chaos',
-    with: 'Focused on in-clinic patients only',
+    label: 'Medicine stock',
+    without: 'You find out when the shelf is empty.',
+    with: 'The count updates and warns you early.',
   },
   {
-    label: 'After-hours queries',
-    without: 'Go unanswered, patient calls elsewhere',
-    with: 'Answered automatically with booking CTA',
+    label: 'More than one branch',
+    without: 'Call every manager for the day’s numbers.',
+    with: 'Open one dashboard.',
   },
 ];
 
@@ -167,85 +85,142 @@ export default function ServicesPage(): JSX.Element {
           { name: 'Services', href: '/services' },
         ]}
       />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Engageo services',
+          itemListElement: ALL_MODULES.map((m, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: m.name,
+            description: m.body,
+            url: absoluteUrl(moduleHref(m.slug)),
+          })),
+        }}
+      />
 
       {/* Page hero */}
-      <SectionWrapper id="services-hero" className="pt-10 md:pt-14">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="section-label justify-center">What we do</span>
-          <h1 className="mt-6 font-display text-[44px] font-semibold leading-[1.05] tracking-tighter text-obsidian md:text-6xl lg:text-[72px]">
-            Six services.{' '}
-            <span className="serif-hero">One outcome.</span>
+      <SectionWrapper id="services-hero" className="pb-12 pt-10 md:pb-16 md:pt-14">
+        <div className="max-w-3xl">
+          <span className="section-label">Services</span>
+          <h1 className="mt-6 font-display text-[44px] font-bold leading-[1.05] tracking-tighter text-obsidian md:text-6xl lg:text-[72px]">
+            Everything your <span className="serif-hero">clinic runs on.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-subtle md:text-lg">
-            Every piece of Engageo does one job: make sure no patient
-            hangs up and doesn&rsquo;t hear back. Here is what you get
-            on day one.
+          <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-subtle md:text-lg">
+            From the first phone call to the final bill, Engageo connects the
+            work your team does all day. Here is what each part does, in plain
+            words.
           </p>
         </div>
-      </SectionWrapper>
 
-      {/* Services grid */}
-      <SectionWrapper id="services-grid" className="pt-0 md:pt-0">
-        <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
-          {SERVICES.map((service, index) => (
-            <li
-              key={service.title}
-              className="group relative flex flex-col rounded-3xl border border-neutral-200 bg-surface p-7 transition-all duration-350 hover:-translate-y-1 hover:border-primary-300 hover:shadow-card-hover md:p-8"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-100"
-                >
-                  <service.Icon size={24} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-subtle">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </div>
-
-              <h2 className="mt-6 font-display text-[22px] font-semibold leading-tight tracking-tight text-obsidian md:text-2xl">
-                {service.title}
-              </h2>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-primary-600">
-                {service.tagline}
-              </p>
-
-              <p className="mt-4 text-[14px] leading-relaxed text-subtle md:text-[15px]">
-                {service.body}
-              </p>
-
-              <ul className="mt-6 space-y-2.5 border-t border-neutral-200 pt-5">
-                {service.benefits.map((benefit) => (
-                  <li
-                    key={benefit}
-                    className="flex items-start gap-2.5 text-[13px] leading-snug text-obsidian/85"
-                  >
-                    <Check
-                      size={14}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-primary-500"
-                    />
-                    <span>{benefit}</span>
+        <div className="mt-12 grid gap-x-8 gap-y-8 border-t border-neutral-200 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {MODULE_GROUPS.map((group) => (
+            <nav key={group.id} aria-label={`${group.name} services`}>
+              <h2 className="font-display text-[16px] font-semibold text-obsidian">{group.name}</h2>
+              <ul className="mt-2">
+                {group.modules.map((m) => (
+                  <li key={m.slug}>
+                    <a
+                      href={`#${m.slug}`}
+                      className="flex min-h-10 items-center gap-2.5 text-[14px] text-subtle transition-colors hover:text-primary-600"
+                    >
+                      <m.Icon size={16} strokeWidth={1.9} aria-hidden="true" className="text-primary-500" />
+                      {m.name}
+                    </a>
                   </li>
                 ))}
               </ul>
-            </li>
+            </nav>
           ))}
-        </ul>
+        </div>
       </SectionWrapper>
+
+      {/* Modules, grouped by the part of the clinic they help */}
+      {MODULE_GROUPS.map((group, groupIndex) => (
+        <SectionWrapper
+          key={group.id}
+          id={group.id}
+          animate={false}
+          ariaLabel={`${group.name} services`}
+          className={cn('scroll-mt-16', groupIndex % 2 === 0 && 'bg-sand/40')}
+        >
+          <ScrollReveal className="max-w-2xl">
+            <span className="section-label">{group.name}</span>
+            <h2 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tighter text-obsidian md:text-5xl">
+              {group.headline}
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-subtle md:text-lg">{group.body}</p>
+          </ScrollReveal>
+
+          <div className="mt-14 space-y-20 md:mt-18 md:space-y-28">
+            {group.modules.map((m, i) => (
+              <article
+                key={m.slug}
+                id={m.slug}
+                className="grid scroll-mt-24 items-center gap-9 lg:grid-cols-2 lg:gap-20"
+              >
+                <ScrollReveal className={cn(i % 2 === 1 && 'lg:order-2')}>
+                  <p className="flex items-center gap-2.5 text-[15px] font-semibold text-obsidian">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 text-primary-600"
+                    >
+                      <m.Icon size={18} strokeWidth={1.9} />
+                    </span>
+                    {m.name}
+                  </p>
+                  <h3 className="mt-5 text-balance font-display text-[28px] font-bold leading-[1.15] tracking-tight text-obsidian md:text-[34px]">
+                    {m.headline}
+                  </h3>
+                  <p className="mt-4 text-[16px] leading-relaxed text-subtle">{m.body}</p>
+                  <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                    {m.features.map((f) => (
+                      <div key={f.label}>
+                        <dt className="flex items-start gap-2 text-[15px] font-semibold text-obsidian">
+                          <Check
+                            size={16}
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                            className="mt-1 shrink-0 text-primary-500"
+                          />
+                          {f.label}
+                        </dt>
+                        <dd className="ml-6 mt-0.5 text-[14px] leading-relaxed text-subtle">{f.detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <Link
+                    href={moduleHref(m.slug)}
+                    className="mt-7 inline-flex items-center gap-1 text-[14px] font-semibold text-primary-600 hover:text-primary-700"
+                  >
+                    More about {m.name}
+                    <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
+                  </Link>
+                </ScrollReveal>
+                <ScrollReveal
+                  distance={32}
+                  delay={0.1}
+                  className={cn('mx-auto w-full max-w-lg', i % 2 === 1 && 'lg:order-1')}
+                >
+                  <ModuleVisual slug={m.slug} />
+                </ScrollReveal>
+                {m.slug === 'ai-receptionist' && <MissedCallCalculator className="lg:col-span-2" />}
+              </article>
+            ))}
+          </div>
+        </SectionWrapper>
+      ))}
 
       {/* Comparison table */}
       <SectionWrapper id="comparison" className="bg-sand/40">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-label justify-center">Before & after</span>
-          <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tighter text-obsidian md:text-5xl lg:text-[56px]">
+          <h2 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tighter text-obsidian md:text-5xl lg:text-[56px]">
             Without Engageo vs.{' '}
             <span className="serif-hero">with Engageo.</span>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-subtle md:text-base">
-            The same missed call, two very different outcomes.
+            The same ordinary day, with and without one system behind it.
           </p>
         </div>
 
@@ -354,7 +329,7 @@ export default function ServicesPage(): JSX.Element {
             href="/how-it-works"
             className="inline-flex items-center gap-2 text-[13px] font-semibold text-obsidian hover:text-primary-600"
           >
-            How the engine works
+            Follow a patient visit
             <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>

@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Engageo — AI Missed-Call Recovery for Indian Clinics',
+    name: 'Engageo — Clinic Management Software for Indian Clinics',
     short_name: SITE_CONFIG.shortName,
     description: SITE_CONFIG.description,
     start_url: '/',

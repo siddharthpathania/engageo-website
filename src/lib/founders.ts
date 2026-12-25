@@ -75,12 +75,12 @@ export const FOUNDERS: readonly Founder[] = [
     accent: 'from-primary-400 to-primary-600',
     photo: '/team/siddharth-pathania-ceo-engageo.jpg',
     photoAlt:
-      'Siddharth Pathania, Co-founder & CEO of Engageo, an AI missed-call recovery platform for Indian clinics',
+      'Siddharth Pathania, Co-founder & CEO of Engageo, a clinic management platform for Indian clinics',
     oneLiner:
       'Product architect. Designed the recovery system from first principles.',
     bio: 'Agentic developer, UI/UX engineer, and strategy lead. Saw firsthand how Indian clinics haemorrhage revenue through missed calls — and designed the system that stops it.',
     longBio: [
-      'Siddharth Pathania is the Co-founder and CEO of Engageo, an AI missed-call recovery platform built in Pune for Indian specialty clinics and hospitals.',
+      'Siddharth Pathania is the Co-founder and CEO of Engageo, a clinic management platform with an AI receptionist, built in Pune for Indian specialty clinics and hospitals.',
       'In 2023 he spent two weeks shadowing the front desks of 14 Indian clinics — dental, dermatology, IVF, physiotherapy — counting missed calls by hand. The average clinic was losing between ₹2 lakh and ₹4 lakh a month to calls that simply rang out, while the owner was convinced the problem was marketing spend. That fieldwork became the product thesis behind Engageo.',
       'He leads product architecture and go-to-market at Engageo, and designed the recovery flow the platform runs on: when a clinic’s line goes unanswered, the call forwards to Engageo’s voice agent, which picks up live in the patient’s language, answers their questions, and confirms the appointment on the call itself — with the WhatsApp confirmation following immediately after. The same agent handles patients who start on WhatsApp instead, opening with nothing more than a “hi”. He co-authored the peer-reviewed JETIR paper documenting the system’s multilingual conversation design and production architecture.',
     ],
@@ -102,7 +102,7 @@ export const FOUNDERS: readonly Founder[] = [
     accent: 'from-accent-400 to-accent-600',
     photo: '/team/atul-hooda-cto-engageo.jpg',
     photoAlt:
-      'Atul Hooda, Co-founder & CTO of Engageo, an AI missed-call recovery platform for Indian clinics',
+      'Atul Hooda, Co-founder & CTO of Engageo, a clinic management platform for Indian clinics',
     oneLiner:
       'ML engineer. Built the intelligence behind every recovered call.',
     bio: 'ML engineer leading the core AI operations — voice recognition, patient intent classification, and real-time call routing. Built the engine that intercepts in under 8 seconds.',

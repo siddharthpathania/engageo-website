@@ -9,7 +9,7 @@ import { CONTACT } from '@/lib/constants';
 
 const CONTACT_TITLE = 'Contact Engageo — Pune, India';
 const CONTACT_DESCRIPTION =
-  'Book a demo for AI missed call recovery for your Indian clinic. Pune HQ. We reply within 4 working hours, Mon–Sat, 10am–7pm IST. Email, WhatsApp, or call.';
+  'Book a demo of Engageo, clinic management software with an AI receptionist. Pune HQ. We reply within 4 working hours, Mon–Sat, 10am–7pm IST. Email, WhatsApp, or call.';
 
 export const metadata: Metadata = {
   title: { absolute: `${CONTACT_TITLE} | Engageo` },
@@ -146,14 +146,13 @@ export default function ContactPage(): JSX.Element {
                     Book a demo
                   </p>
                   <p className="font-display text-[15px] font-semibold text-obsidian">
-                    20 minutes. Live recovery walkthrough.
+                    20 minutes. A live product walkthrough.
                   </p>
                 </div>
               </div>
               <p className="mt-4 text-[13px] leading-relaxed text-subtle">
-                Pick a slot on our calendar. We&rsquo;ll show you a real
-                missed-call recovery happening on a live clinic dashboard
-                — then answer whatever you ask.
+                Pick a slot on our calendar. We&rsquo;ll show you the
+                services that fit your clinic, then answer whatever you ask.
               </p>
 
               {/* Cal.com placeholder */}

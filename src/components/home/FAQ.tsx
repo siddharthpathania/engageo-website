@@ -13,44 +13,24 @@ type QA = {
 
 const FAQS: readonly QA[] = [
   {
+    q: 'What does Engageo do?',
+    a: 'Engageo is one system for running a clinic. It has twelve services: AI receptionist, smart queue, WhatsApp automation, patient management, billing, inventory, doctor management, staff management, business analytics, patient acquisition, multi-branch management, and marketing.',
+  },
+  {
+    q: 'How does Smart Queue know when a patient should leave home?',
+    a: 'If the patient chooses to share their location on WhatsApp, Engageo works out their travel time to your clinic and compares it with the expected wait. When the two match, it sends a message to leave. Patients who do not share a location get an alert when only a few people are ahead of them.',
+  },
+  {
+    q: 'Do I have to use all twelve services?',
+    a: 'No. Tell us how your clinic works and where you need help most, and we will suggest where to start. The AI receptionist is a simple first step, because it works with the number you already have.',
+  },
+  {
     q: 'How does Engageo work with my existing phone?',
     a: 'You set your clinic number to auto-forward calls that go unanswered after 15 seconds. When your receptionist is busy or the clinic is closed, the call reaches Engageo instead of voicemail. The patient hears a trained voice, gets their questions answered, and can book an appointment \u2014 all on the same call. No hardware, no porting, no app for your team.',
   },
   {
-    q: 'What happens on the call when a patient reaches Engageo?',
-    a: 'The patient hears a warm greeting in their own language \u2014 \u201CNamaste, mein Dr. Sharma\u2019s clinic se bol rahi hun, aapka naam kya hai?\u201D The system then answers whatever the patient asks \u2014 clinic timings, consultation fees, which doctor treats their condition, directions to the clinic. If they want to book, it checks your calendar for availability and confirms a slot right there on the call.',
-  },
-  {
-    q: 'Which languages are supported?',
-    a: 'Twelve languages spanning the major Indian languages and Indian English. The system detects the patient\u2019s language from their first response and switches accordingly. You can also set a default language for each clinic number.',
-  },
-  {
-    q: 'Does the patient know they\u2019re not speaking to a person?',
-    a: 'The system introduces itself by name as calling from your clinic and speaks naturally in the patient\u2019s language. Most patients experience it as speaking with a knowledgeable receptionist. The focus is on making the patient feel heard and getting them booked \u2014 not on disclosing the technology behind it.',
-  },
-  {
-    q: 'How does the appointment show up in my calendar?',
-    a: 'Booked appointments sync to Google Calendar, iCal, or your existing HMS in real time. Your receptionist sees the slot appear the moment it\u2019s confirmed. After the call, the patient gets a WhatsApp message with the date, time, doctor name, and clinic address.',
-  },
-  {
-    q: 'What about reminders and follow-ups?',
-    a: 'Two WhatsApp reminders go out automatically \u2014 24 hours and 3 hours before the appointment. After the visit, follow-ups adapt: if the patient didn\u2019t show, a rebooking message. If they started treatment, aftercare instructions. If they completed treatment, a feedback request. All of this runs without your team lifting a finger.',
-  },
-  {
-    q: 'Can patients text the clinic number with questions?',
-    a: 'Yes. Once a patient has your clinic number saved, they can message anytime on WhatsApp. Engageo handles the conversation \u2014 answering questions, rebooking appointments, or flagging issues for your team to call back. It works like a 24/7 text receptionist on your existing number.',
-  },
-  {
-    q: 'What if a patient\u2019s request is too complex to handle?',
-    a: 'If the system encounters something outside its knowledge \u2014 a complex medical question, an upset patient, or an edge case \u2014 it flags the conversation and alerts your team for a human callback. The patient is told someone from the clinic will reach out shortly. No dead ends, no frustrated patients.',
-  },
-  {
     q: 'Is patient data secure?',
     a: 'All conversations are encrypted in transit and at rest. Data is stored in India (AWS Mumbai, ap-south-1) and never leaves the country. We operate under ISO 27001 controls and are aligned with DPDP 2023 from day one. Your clinic owns the data \u2014 export or delete it within 72 hours on request.',
-  },
-  {
-    q: 'What does pricing look like?',
-    a: 'Three plans by clinic size. Solo (1 clinic) is ₹7,499/month with 150 included calls; Growth (up to 3 clinics) is ₹22,497/month with 450 included calls; Enterprise (4+ locations) is custom. After your included calls it’s ₹7 per minute. Every plan includes a free CRM, WhatsApp recovery and reminders, and calendar sync — with a 14-day free trial, no setup fees, and no contracts. Pay monthly, quarterly (3 months), or yearly (12 months) — longer terms cost less per month.',
   },
 ];
 

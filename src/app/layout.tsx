@@ -14,9 +14,9 @@ import { COMPANY, SITE_CONFIG } from '@/lib/constants';
 import { fontVariables } from '@/lib/fonts';
 import '@/styles/globals.css';
 
-const DEFAULT_TITLE = 'Engageo — Missed Call Recovery for Indian Clinics';
+const DEFAULT_TITLE = 'Engageo — Clinic Management Software for Indian Clinics';
 const DEFAULT_DESCRIPTION =
-  'Indian clinics lose \u20B92\u20134 lakhs monthly to unanswered calls. Engageo answers every missed call, handles patient questions in their language, and books appointments into your calendar. Live in 47+ clinics.';
+  'Run your clinic from one place. AI receptionist, smart queue, WhatsApp automation, patient records, billing, inventory, staff and analytics for Indian clinics. Live in 47+ clinics.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),

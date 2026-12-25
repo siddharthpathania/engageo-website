@@ -49,7 +49,7 @@ export default function BlogIndexPage(): JSX.Element {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-subtle md:text-lg">
             What we&rsquo;ve learned from 47+ Indian clinics running
-            Engageo. Missed-call recovery, WhatsApp templates,
+            Engageo. Missed calls, queues, WhatsApp templates,
             multi-doctor routing, and the operational details most
             founders miss.
           </p>

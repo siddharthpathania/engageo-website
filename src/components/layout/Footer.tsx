@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CONSENT_EVENT } from '@/components/shared/ConsentManager';
 import { COMPANY, CONTACT, LEGAL_LINKS, SITE_CONFIG, SOCIAL_LINKS } from '@/lib/constants';
+import { ALL_MODULES, moduleHref } from '@/lib/modules';
 // Email address is intentionally NOT rendered in HTML. Cloudflare Email
 // Obfuscation rewrites any visible email into /cdn-cgi/l/email-protection,
 // which crawlers see as a broken internal link. The contact form posts
@@ -24,18 +25,19 @@ type FooterLink = { label: string; href: string };
 
 const QUICK_LINKS: readonly FooterLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'How It Works', href: '/how-it-works' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Try Live Demo', href: '/experience-engageo' },
+  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Clinics & Hospitals', href: '/clinics' },
   { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
-const SERVICES: readonly FooterLink[] = [
-  { label: 'Missed Call Recovery', href: '/services#recovery' },
-  { label: 'Lead Gen + Recovery', href: '/services#growth' },
-  { label: 'Full Clinic Growth', href: '/services#dominate' },
-  { label: 'WhatsApp Automation', href: '/services#whatsapp' },
-] as const;
+const SERVICES: readonly FooterLink[] = ALL_MODULES.map((m) => ({
+  label: m.name,
+  href: moduleHref(m.slug),
+}));
 
 /* Brand-accurate SVG paths sourced from Simple Icons (CC0). 24×24 viewBox. */
 const SOCIAL_ICONS: Record<string, JSX.Element> = {
@@ -119,9 +121,9 @@ export function Footer(): JSX.Element {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-subtle">
-              AI missed call recovery + WhatsApp automation built for Indian
-              clinics and hospitals. Every missed call is a patient someone
-              else books if we don&rsquo;t. Live in 47+ clinics across India.
+              One system to run your clinic: calls, queue, patient records,
+              billing, stock and staff. Built for Indian clinics and hospitals.
+              Live in 47+ clinics across India.
             </p>
 
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-success-200 bg-success-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-success-700">

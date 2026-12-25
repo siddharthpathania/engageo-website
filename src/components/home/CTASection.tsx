@@ -15,9 +15,9 @@ type CTASectionProps = {
 
 export function CTASection({
   label = 'Your move',
-  headline = 'Stop losing patients',
-  headlineAccent = 'today.',
-  body = 'Somewhere right now, a patient is calling your clinic and nobody\u2019s picking up. That patient is worth \u20B96,000\u2013\u20B912,000 over their lifetime. With Engageo, that call still gets answered, that patient still gets booked. Set it up this week \u2014 see your first recovery by Friday.',
+  headline = 'Run a calmer clinic,',
+  headlineAccent = 'starting now.',
+  body = 'Show us how your clinic works today. We will walk you through the services that fit, from answering calls to billing and stock, and you can decide where to start.',
   primaryCta = { label: 'Book Your Strategy Call', href: 'https://cal.com/engageo' },
   secondaryCta = { label: 'WhatsApp Us Instead', href: 'https://wa.me/919699530806' },
 }: CTASectionProps): JSX.Element {

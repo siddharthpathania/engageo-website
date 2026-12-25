@@ -1,12 +1,13 @@
 import { Check } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CTASection } from '@/components/home/CTASection';
 import { PricingFAQ } from '@/components/pricing/PricingFAQ';
 import { PricingTable } from '@/components/pricing/PricingTable';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { SectionWrapper } from '@/components/shared/SectionWrapper';
 
-const PRICING_TITLE = 'Pricing — Clinic Appointment Recovery Software';
+const PRICING_TITLE = 'Pricing — Clinic Management Software';
 const PRICING_DESCRIPTION =
   'Transparent INR pricing for Indian clinics. Solo (1 clinic) from ₹7,499/month or ₹81,999/year, Growth (up to 3 clinics) from ₹22,497/month or ₹2,45,997/year, Enterprise custom. Pay monthly, quarterly, or yearly — free CRM, ₹7/minute after your included calls, 14-day free trial.';
 
@@ -98,6 +99,13 @@ export default function PricingPage(): JSX.Element {
       {/* Plan card */}
       <SectionWrapper id="pricing-plan" className="pt-0 md:pt-0">
         <PricingTable />
+        <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-relaxed text-subtle">
+          Interested in the queue, billing, inventory, staff or marketing services?{' '}
+          <Link href="/contact" className="font-semibold text-primary-600 hover:text-primary-700">
+            Tell us what you need
+          </Link>{' '}
+          and we will confirm the price for your clinic.
+        </p>
       </SectionWrapper>
 
       {/* Everything included */}

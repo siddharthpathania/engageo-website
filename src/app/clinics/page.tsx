@@ -11,9 +11,9 @@ import {
 } from '@/lib/specialty-data';
 
 const INDEX_TITLE =
-  'AI Call Recovery for Indian Clinics & Hospitals | Engageo';
+  'Clinic & Hospital Management Software by Specialty | Engageo';
 const INDEX_DESCRIPTION =
-  'Engageo AI missed call recovery for Indian clinics and multi-specialty hospitals — dental, dermatology, IVF, hair transplant, orthopaedics, ophthalmology, gynaecology, and hospital switchboards.';
+  'Clinic management software with an AI receptionist for Indian clinics and multi-specialty hospitals — dental, dermatology, IVF, hair transplant, orthopaedics, ophthalmology, gynaecology, and hospital switchboards.';
 
 export const metadata: Metadata = {
   title: { absolute: INDEX_TITLE },
@@ -67,7 +67,7 @@ export default function ClinicsIndexPage(): JSX.Element {
         <div className="mx-auto max-w-3xl text-center">
           <span className="section-label justify-center">Who we serve</span>
           <h1 className="mt-6 font-display text-[40px] font-semibold leading-[1.05] tracking-tighter text-obsidian md:text-6xl lg:text-[64px]">
-            AI call recovery, <span className="serif-hero">built by specialty.</span>
+            One system, <span className="serif-hero">set up for your specialty.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-subtle md:text-lg">
             A dental implant call doesn&rsquo;t need the same answers as an IVF

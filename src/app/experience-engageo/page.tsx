@@ -6,7 +6,7 @@ import { SectionWrapper } from '@/components/shared/SectionWrapper';
 
 const TITLE = 'Experience Engageo — Hear the AI Receptionist Live';
 const DESCRIPTION =
-  'Try Engageo as a patient would. Verify your phone with a one-time code and our AI receptionist calls you back so you can hear the missed-call recovery experience for yourself.';
+  'Try Engageo as a patient would. Verify your phone with a one-time code and our AI receptionist calls you back so you can hear how it handles a patient for yourself.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { type ReactNode } from 'react';
 
@@ -9,12 +9,12 @@ export type PageTransitionProps = {
 };
 
 /**
- * Smooth fade + lift between routes. Keyed on pathname so Next.js App
- * Router page swaps trigger an AnimatePresence exit → enter cycle.
+ * Short fade + lift when a new route appears. Keyed on pathname so each
+ * page mounts fresh.
  *
- * - Respects `prefers-reduced-motion` — passes children through untouched.
- * - Kept intentionally short (0.35s) so navigation doesn't feel sluggish.
- * - Transform + opacity only — no layout thrash.
+ * There is deliberately no exit animation: the App Router swaps the old page
+ * out immediately, and AnimatePresence mode="wait" could hang on a looping
+ * child animation and leave the new page invisible.
  */
 export function PageTransition({ children }: PageTransitionProps): JSX.Element {
   const pathname = usePathname();
@@ -25,16 +25,13 @@ export function PageTransition({ children }: PageTransitionProps): JSX.Element {
   }
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }

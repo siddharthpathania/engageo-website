@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPostsMeta } from '@/lib/blog';
 import { SITE_CONFIG } from '@/lib/constants';
 import { FOUNDERS } from '@/lib/founders';
+import { ALL_MODULES, moduleHref } from '@/lib/modules';
 import { getClinicSpecialties } from '@/lib/specialty-data';
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
@@ -50,6 +51,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
+  const serviceEntries: MetadataRoute.Sitemap = ALL_MODULES.map((m) => ({
+    url: `${SITE_CONFIG.url}${moduleHref(m.slug)}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
   const blogEntries: MetadataRoute.Sitemap = getAllPostsMeta().map((post) => ({
     url: `${SITE_CONFIG.url}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt ?? post.publishedAt),
@@ -61,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticEntries,
     ...founderEntries,
     ...specialtyEntries,
+    ...serviceEntries,
     ...blogEntries,
   ];
 }

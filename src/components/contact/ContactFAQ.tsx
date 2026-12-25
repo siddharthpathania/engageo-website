@@ -6,11 +6,15 @@ type QA = { q: string; a: string };
 
 const FAQS: readonly QA[] = [
   {
-    q: 'Who is Engageo built for — only clinics, or hospitals too?',
-    a: 'Engageo is built for Indian clinics and hospitals of every size — single-doctor practices, multi-specialty chains, dental and dermatology clinics, IVF and hair-transplant centres, and mid-sized hospitals. The AI receptionist, WhatsApp automation, and booking engine adapt to each setup — there is nothing that requires you to be a specific size or specialty.',
+    q: 'What does Engageo do?',
+    a: 'Engageo is one system for running a clinic. It has twelve services: AI receptionist, smart queue, WhatsApp automation, patient management, billing, inventory, doctor management, staff management, business analytics, patient acquisition, multi-branch management, and marketing.',
   },
   {
-    q: 'What does "AI missed call recovery" actually do for my clinic?',
+    q: 'Who is Engageo built for — only clinics, or hospitals too?',
+    a: 'Engageo is built for Indian clinics and hospitals of every size — single-doctor practices, multi-specialty chains, dental and dermatology clinics, IVF and hair-transplant centres, and mid-sized hospitals. The AI receptionist, queue, records, and billing adapt to each setup — there is nothing that requires you to be a specific size or specialty.',
+  },
+  {
+    q: 'What does the AI receptionist actually do for my clinic?',
     a: 'When a call to your clinic or hospital goes unanswered for 15 seconds, it auto-forwards to Engageo. The AI receptionist answers in the patient\u2019s language, handles their questions (timings, fees, doctor, directions), checks your calendar, and books the appointment right there on the call. You get a WhatsApp summary and the slot shows up in your existing calendar — without adding staff.',
   },
   {
@@ -75,7 +79,7 @@ export function ContactFAQ(): JSX.Element {
         </h2>
         <p className="mt-5 text-[15px] leading-relaxed text-subtle md:text-base">
           Covers the most common questions we hear on the first call — from
-          how AI missed call recovery fits a hospital of 80 beds, to
+          how Engageo fits a hospital of 80 beds, to
           onboarding timelines, WhatsApp automation, and pricing. Still
           unclear?{' '}
           <a

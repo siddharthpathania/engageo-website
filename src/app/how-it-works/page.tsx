@@ -7,9 +7,9 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { SectionWrapper } from '@/components/shared/SectionWrapper';
 import { cn } from '@/lib/utils';
 
-const HIW_TITLE = 'How It Works — Patient Follow-Up Automation India';
+const HIW_TITLE = 'How It Works — One Patient Visit, Start to Finish';
 const HIW_DESCRIPTION =
-  'Missed call text back for hospitals and clinics. Engageo fires a WhatsApp within 30 seconds of any unanswered call. Live in 15 minutes on your existing number.';
+  'See how Engageo handles a patient visit: the call is answered, the slot is booked, the queue moves, the record opens, the bill is paid and the stock updates.';
 
 export const metadata: Metadata = {
   title: { absolute: `${HIW_TITLE} | Engageo` },
@@ -38,46 +38,53 @@ type FlowStage = {
 
 const FLOW: readonly FlowStage[] = [
   {
-    stage: '00:00',
-    title: 'Patient dials your clinic number',
-    body: 'Monday 9 PM. Patient scrolls Practo, finds you, dials. Your front desk closed at 7. The call rings out.',
-    latency: 'T = 0s',
+    stage: 'Before',
+    title: 'A patient calls and nobody is free',
+    body: 'The front desk is busy or closed. After 15 seconds the call forwards to Engageo.',
+    latency: 'AI Receptionist',
     side: 'left',
   },
   {
-    stage: '00:03',
-    title: 'Engageo intercepts the missed call event',
-    body: 'Your telecom provider pushes the missed-call webhook to Engageo. We parse caller number, time, and doctor the patient was trying to reach (if mapped).',
-    latency: '+3 seconds',
+    stage: 'On the call',
+    title: 'Ritu answers and books the slot',
+    body: 'Our AI receptionist speaks the patient’s language, answers questions about fees and timings, and confirms an appointment on the call.',
+    latency: 'AI Receptionist',
     side: 'right',
   },
   {
-    stage: '00:08',
-    title: 'AI classifies intent + picks language',
-    body: 'Was this a booking query, a follow-up, or a billing call? Language detection uses the caller\u2019s state code and prior history. Across all 12 of our supported languages.',
-    latency: '+5 seconds',
+    stage: 'The day of',
+    title: 'WhatsApp keeps everyone on time',
+    body: 'The patient gets a confirmation, then reminders 24 hours and 3 hours before the visit.',
+    latency: 'WhatsApp Automation',
     side: 'left',
   },
   {
-    stage: '00:22',
-    title: 'Meta-verified WhatsApp template fires',
-    body: 'Personalised with clinic name, doctor name, specialty, and a one-tap booking link. Official WABA template — 94% open rate within 2 minutes.',
-    latency: '+14 seconds',
+    stage: 'Arrival',
+    title: 'A message that says “leave now”',
+    body: 'Engageo compares the queue with the patient’s travel time and tells them when to leave home. Ritu calls when it is their turn.',
+    latency: 'Smart Queue',
     side: 'right',
   },
   {
-    stage: '02:30',
-    title: 'Patient taps link, picks a slot',
-    body: 'Calendar syncs from Google/iCal/Practo/HMS. Patient selects time, receives confirmation WhatsApp. Slot locked in your calendar.',
-    latency: '+2 minutes avg',
+    stage: 'In the room',
+    title: 'The doctor sees the full history',
+    body: 'Past visits, reports and prescriptions are open before the patient sits down.',
+    latency: 'Patient Management',
     side: 'left',
   },
   {
-    stage: '24:00',
-    title: 'Dashboard updates, you see the win',
-    body: 'Recovery logged with call metadata, patient response, booked slot, estimated LTV. Weekly summary email Monday morning.',
-    latency: 'Live in ledger',
+    stage: 'Checkout',
+    title: 'The bill is ready and stock updates',
+    body: 'The visit becomes an invoice. Anything used or sold comes off the stock count.',
+    latency: 'Billing and Inventory',
     side: 'right',
+  },
+  {
+    stage: 'Afterwards',
+    title: 'Follow-ups go out, numbers come in',
+    body: 'The patient gets aftercare or a review reminder. You see the day’s revenue and bookings on your dashboard.',
+    latency: 'Business Analytics',
+    side: 'left',
   },
 ];
 
@@ -100,13 +107,13 @@ const TIMELINE: readonly TimelineStep[] = [
   },
   {
     time: '10–13 min',
-    title: 'Review + customise your default template',
-    body: 'We ship clinic-vertical defaults. Edit tone, swap CTAs, approve, done.',
+    title: 'Review what Ritu will say',
+    body: 'Start from defaults for your specialty. Check the fees, timings and greeting, then approve.',
   },
   {
     time: '13–15 min',
-    title: 'Forward test call, see the WhatsApp land',
-    body: 'Call your own number, let it ring out. Watch the WhatsApp arrive in 30 seconds. You are live.',
+    title: 'Make a test call',
+    body: 'Call your own number and let it ring. Ritu answers, and the WhatsApp confirmation follows.',
   },
 ];
 
@@ -155,15 +162,14 @@ export default function HowItWorksPage(): JSX.Element {
       {/* Page hero */}
       <SectionWrapper id="hiw-hero" className="pt-10 md:pt-14">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-label justify-center">The engine</span>
+          <span className="section-label justify-center">How it works</span>
           <h1 className="mt-6 font-display text-[44px] font-semibold leading-[1.05] tracking-tighter text-obsidian md:text-6xl lg:text-[72px]">
-            From missed ring to booked slot in{' '}
-            <span className="serif-hero">under 3 minutes.</span>
+            One patient visit,{' '}
+            <span className="serif-hero">start to finish.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-subtle md:text-lg">
-            A real timeline of what happens the second a patient calls
-            your clinic and no one picks up. No magic. Just infrastructure
-            that does its job.
+            Follow a patient from the first phone call to the final bill, and
+            see what Engageo does at each step.
           </p>
         </div>
       </SectionWrapper>
@@ -219,7 +225,7 @@ export default function HowItWorksPage(): JSX.Element {
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-success-200 bg-success-50 px-4 py-2 text-[12px] font-semibold uppercase tracking-widest text-success-700">
               <span className="h-1.5 w-1.5 rounded-full bg-success-500" />
-              Total: under 3 minutes, patient to booking
+              One system, from first call to follow-up
             </p>
           </div>
         </div>
@@ -249,13 +255,13 @@ export default function HowItWorksPage(): JSX.Element {
           <div>
             <span className="section-label">Setup</span>
             <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tighter text-obsidian md:text-5xl lg:text-[56px]">
-              Go live in{' '}
+              Start answering calls in{' '}
               <span className="serif-hero">15 minutes.</span>
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-subtle md:text-base">
               No hardware shipment. No IT ticket. No consultant visit.
-              The entire setup is you, a browser tab, and your clinic
-              number.
+              To start with the AI receptionist, you need a browser tab
+              and your clinic number.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-subtle md:text-base">
               Multi-doctor clinics take 2–3 extra minutes for routing

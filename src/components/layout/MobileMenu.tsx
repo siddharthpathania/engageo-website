@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { ALL_MODULES, moduleHref } from '@/lib/modules';
 import { cn } from '@/lib/utils';
 
 type MobileNavLink = { label: string; href: string };
@@ -92,7 +93,7 @@ export function MobileMenu({ nav }: { nav: readonly MobileNavLink[] }): JSX.Elem
         aria-expanded={open}
         aria-controls="mobile-menu-panel"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-obsidian transition-colors hover:bg-sand md:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-obsidian transition-colors hover:bg-sand lg:hidden"
       >
         <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
         <div className="relative h-4 w-5" aria-hidden="true">
@@ -132,7 +133,7 @@ export function MobileMenu({ nav }: { nav: readonly MobileNavLink[] }): JSX.Elem
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
-                  className="fixed inset-0 z-[60] flex flex-col bg-canvas/[0.98] backdrop-blur-2xl md:hidden"
+                  className="fixed inset-0 z-[60] flex flex-col bg-canvas/[0.98] backdrop-blur-2xl lg:hidden"
                 >
             <div className="flex h-16 items-center justify-between border-b border-neutral-200/70 px-5">
               <span className="font-display text-[17px] font-semibold tracking-tight text-obsidian">
@@ -187,6 +188,22 @@ export function MobileMenu({ nav }: { nav: readonly MobileNavLink[] }): JSX.Elem
                     </motion.li>
                   );
                 })}
+              </ul>
+
+              <p className="mt-8 px-4 text-[14px] font-semibold text-subtle">What Engageo does</p>
+              <ul className="mt-2 grid grid-cols-1 gap-x-2 sm:grid-cols-2">
+                {ALL_MODULES.map((m) => (
+                  <li key={m.slug}>
+                    <Link
+                      href={moduleHref(m.slug)}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-11 items-center gap-3 rounded-xl px-4 text-[15px] text-obsidian/85 hover:bg-sand"
+                    >
+                      <m.Icon size={17} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-primary-500" />
+                      {m.name}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
 

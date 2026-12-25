@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const runtime = 'nodejs';
 
-export const alt = 'Engageo — AI missed-call recovery for Indian clinics';
+export const alt = 'Engageo — one system to run your clinic';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -88,7 +88,7 @@ export default async function OpenGraphImage(): Promise<ImageResponse> {
               marginBottom: 26,
             }}
           >
-            Missed Call Recovery · Clinics India
+            Clinic Management · AI Receptionist
           </div>
           <div
             style={{
@@ -100,8 +100,8 @@ export default async function OpenGraphImage(): Promise<ImageResponse> {
               letterSpacing: '-0.035em',
             }}
           >
-            Every unanswered clinic call, booked back in{' '}
-            <span style={{ color: '#EC7550' }}>8 seconds.</span>
+            Run your whole clinic{' '}
+            <span style={{ color: '#EC7550' }}>from one place.</span>
           </div>
           <div
             style={{
@@ -115,7 +115,7 @@ export default async function OpenGraphImage(): Promise<ImageResponse> {
           >
             <span>Live in 47+ Indian clinics</span>
             <span style={{ opacity: 0.4 }}>·</span>
-            <span>Dental · Derm · IVF · Physio</span>
+            <span>Calls · Queue · Records · Billing · Stock</span>
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ import { FOUNDERS } from '@/lib/founders';
 
 const ABOUT_TITLE = 'About Engageo — Built for Indian Clinics';
 const ABOUT_DESCRIPTION =
-  'Engageo was built in Pune by operators who watched Indian clinics lose crores to missed calls. Our mission: every patient call gets a reply in 8 seconds.';
+  'Engageo was built in Pune by operators who watched Indian clinics lose crores to missed calls. It is now one system to run the whole clinic.';
 
 export const metadata: Metadata = {
   title: { absolute: `${ABOUT_TITLE} | Engageo` },
@@ -121,17 +121,23 @@ export default function AboutPage(): JSX.Element {
               <span className="serif-hero text-[22px] text-primary-600 md:text-2xl">
                 The fix was almost insultingly simple.
               </span>{' '}
-              Catch the missed call in 3 seconds. Send a WhatsApp in 30.
-              Let the patient self-book from there. The tech existed. It
+              Forward the missed call to an AI receptionist. Answer the
+              patient in their language. Book them on the spot. The tech existed. It
               just hadn&rsquo;t been packaged for Indian clinics — at
               Indian price points, in Indian languages, working with
               Indian telecom.
             </p>
             <p>
-              So we built it.{' '}
-              {COMPANY.liveClinics}+ clinics later, the only metric that
-              matters is the one we measured on day one: no patient who
-              calls a doctor should walk away unheard.
+              So we built it. Then clinic owners showed us what came next: the
+              crowded waiting room, the lost file, the unpaid bill, the empty
+              medicine shelf. Answering the phone was only the first job.
+            </p>
+            <p>
+              Today Engageo is one system for the whole clinic, from the first
+              call to billing, stock, staff and marketing.{' '}
+              {COMPANY.liveClinics}+ clinics later, the promise from day one
+              still holds: no patient who calls a doctor should walk away
+              unheard.
             </p>
           </div>
         </div>

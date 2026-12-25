@@ -16,7 +16,7 @@ type Testimonial = {
 const TESTIMONIALS: readonly Testimonial[] = [
   {
     quote:
-      'I had no idea how many calls we were missing during consultations. Engageo recovered 23 patients in the first month — patients who would have called the next dermatologist on Google. I didn&rsquo;t change a single thing about how I run my practice.',
+      'I had no idea how many calls we were missing during consultations. Engageo recovered 23 patients in the first month — patients who would have called the next dermatologist on Google. I didn’t change a single thing about how I run my practice.',
     doctor: 'Dr. Priya Krishnan',
     specialty: 'Dermatologist',
     city: 'Bengaluru',
@@ -52,8 +52,7 @@ export function Testimonials(): JSX.Element {
       <div className="mx-auto max-w-3xl text-center">
         <span className="section-label justify-center">Proof</span>
         <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tighter text-obsidian md:text-5xl lg:text-[56px]">
-          Trusted by{' '}
-          <span className="serif-hero">500+ Indian clinics.</span>
+          What doctors <span className="serif-hero">say.</span>
         </h2>
         <p className="mt-5 text-[15px] leading-relaxed text-subtle md:text-base">
           Real doctors. Real numbers. Real recoveries from the last 90 days.

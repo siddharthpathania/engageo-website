@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { generateOtp, setOtp, type LeadPayload } from '@/lib/otp-store';
+import { captureUnverifiedLead } from '@/lib/unverified-lead';
 
 const RATE_LIMIT_PER_IP = Number(process.env.OTP_RATE_LIMIT_IP) || 10;
 const RATE_LIMIT_PER_PHONE = Number(process.env.OTP_RATE_LIMIT_PHONE) || 3;
@@ -152,7 +153,23 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   const code = generateOtp();
-  await setOtp(data.phone, code, data);
+  try {
+    await setOtp(data.phone, code, data);
+  } catch (err) {
+    // Without a stored code there is nothing to verify against, so don't send
+    // one. Keep the lead, and only claim we have it if a destination took it.
+    console.error('[otp/send] OTP store (Redis) write failed — check the Upstash database:', err);
+    const captured = await captureUnverifiedLead(data);
+    if (!captured) console.error('[otp/send] Lead NOT captured — no backup destination accepted it.');
+    return NextResponse.json(
+      {
+        error: captured
+          ? "We couldn't send a code right now, but we have your details and our team will contact you."
+          : "We couldn't send a code right now. Please try again later or contact us directly.",
+      },
+      { status: 503 },
+    );
+  }
 
   const delivery = await sendWhatsAppOtp(data.phone, code);
 

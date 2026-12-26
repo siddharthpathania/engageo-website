@@ -2,11 +2,9 @@
 
 import { ArrowDown, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { CTA } from '@/lib/constants';
+import { CTA, RECEPTIONIST_PRICE } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
-/** Solo plan, monthly. Keep in step with the pricing page. */
-const ENGAGEO_MONTHLY = 7_499;
 const WEEKS_PER_MONTH = 4.33;
 
 function AnimatedNumber({ value, prefix = '' }: { value: number; prefix?: string }): JSX.Element {
@@ -100,7 +98,7 @@ export function MissedCallCalculator({ className }: { className?: string }): JSX
   const monthlyMissed = Math.round(missedPerWeek * WEEKS_PER_MONTH);
   const monthlyLoss = monthlyMissed * visitValue;
   const recovered = Math.round((monthlyLoss * bookedPct) / 100);
-  const net = recovered - ENGAGEO_MONTHLY;
+  const net = recovered - RECEPTIONIST_PRICE.monthly;
 
   return (
     <div
@@ -175,7 +173,7 @@ export function MissedCallCalculator({ className }: { className?: string }): JSX
               <AnimatedNumber value={recovered} prefix="₹" />
             </div>
             <p className="text-[13px] leading-relaxed text-subtle">
-              After the Solo plan (₹{ENGAGEO_MONTHLY.toLocaleString('en-IN')}/month):{' '}
+              After the AI Receptionist fee ({RECEPTIONIST_PRICE.label}/month):{' '}
               <span className={cn('font-semibold', net >= 0 ? 'text-obsidian' : 'text-error-600')}>
                 {net < 0 ? '−' : ''}₹{Math.abs(net).toLocaleString('en-IN')}
               </span>

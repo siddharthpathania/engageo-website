@@ -2,6 +2,7 @@
 
 import { Check, ChevronRight } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { ALL_MODULES } from '@/lib/modules';
 import { cn } from '@/lib/utils';
 
 type FormState = {
@@ -13,6 +14,9 @@ type FormState = {
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
+
+/** 'quote' asks which services the clinic wants and makes the message optional. */
+type FormMode = 'message' | 'quote';
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -27,7 +31,7 @@ const INITIAL: FormState = {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_REGEX = /^[+]?[\d\s\-()]{8,16}$/;
 
-function validate(values: FormState): FormErrors {
+function validate(values: FormState, mode: FormMode): FormErrors {
   const errors: FormErrors = {};
   if (!values.name.trim() || values.name.trim().length < 2) {
     errors.name = 'Please enter your full name.';
@@ -45,13 +49,16 @@ function validate(values: FormState): FormErrors {
   if (!values.clinic.trim() || values.clinic.trim().length < 2) {
     errors.clinic = 'Which clinic is this for?';
   }
-  if (!values.message.trim() || values.message.trim().length < 10) {
+  if (mode === 'message' && values.message.trim().length < 10) {
     errors.message = 'A few more words so we can help (10+ chars).';
   }
   return errors;
 }
 
-export function ContactForm(): JSX.Element {
+export function ContactForm({ mode = 'message' }: { mode?: FormMode }): JSX.Element {
+  const isQuote = mode === 'quote';
+  const [services, setServices] = useState<readonly string[]>([]);
+  const [servicesError, setServicesError] = useState(false);
   const [values, setValues] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
@@ -60,18 +67,27 @@ export function ContactForm(): JSX.Element {
   function setField<K extends keyof FormState>(key: K, value: FormState[K]): void {
     setValues((prev) => ({ ...prev, [key]: value }));
     if (touched[key]) {
-      setErrors(validate({ ...values, [key]: value }));
+      setErrors(validate({ ...values, [key]: value }, mode));
     }
   }
 
   function handleBlur(key: keyof FormState): void {
     setTouched((prev) => ({ ...prev, [key]: true }));
-    setErrors(validate(values));
+    setErrors(validate(values, mode));
+  }
+
+  function toggleService(name: string): void {
+    setServices((prev) =>
+      prev.includes(name) ? prev.filter((s) => s !== name) : [...prev, name],
+    );
+    setServicesError(false);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, mode);
+    const missingServices = isQuote && services.length === 0;
+    setServicesError(missingServices);
     setErrors(nextErrors);
     setTouched({
       name: true,
@@ -80,15 +96,22 @@ export function ContactForm(): JSX.Element {
       clinic: true,
       message: true,
     });
-    if (Object.keys(nextErrors).length > 0) {
+    if (missingServices || Object.keys(nextErrors).length > 0) {
       return;
     }
     setStatus('submitting');
+    const notes = values.message.trim();
+    const payload = isQuote
+      ? {
+          ...values,
+          message: `Quote request\nServices: ${services.join(', ')}${notes ? `\nNotes: ${notes}` : ''}`,
+        }
+      : values;
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
@@ -98,6 +121,7 @@ export function ContactForm(): JSX.Element {
 
       setStatus('success');
       setValues(INITIAL);
+      setServices([]);
       setTouched({});
     } catch {
       setStatus('error');
@@ -114,7 +138,7 @@ export function ContactForm(): JSX.Element {
           <Check size={24} strokeWidth={2} aria-hidden="true" />
         </span>
         <h3 className="mt-5 font-display text-[22px] font-semibold tracking-tight text-obsidian md:text-2xl">
-          Message received.
+          {isQuote ? 'Quote request received.' : 'Message received.'}
         </h3>
         <p className="mt-2 text-[14px] leading-relaxed text-subtle md:text-[15px]">
           We reply within 4 working hours, Mon–Sat, 10:00–19:00 IST. Usually
@@ -125,7 +149,7 @@ export function ContactForm(): JSX.Element {
           onClick={() => setStatus('idle')}
           className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-obsidian underline-offset-4 hover:text-primary-600 hover:underline"
         >
-          Send another message
+          {isQuote ? 'Ask for another quote' : 'Send another message'}
         </button>
       </div>
     );
@@ -133,6 +157,56 @@ export function ContactForm(): JSX.Element {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      {isQuote ? (
+        <fieldset aria-describedby={servicesError ? 'services-error' : undefined}>
+          <legend className="text-[12px] font-semibold uppercase tracking-widest text-obsidian">
+            Which services do you need?
+          </legend>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {ALL_MODULES.map((m) => {
+              const checked = services.includes(m.name);
+              return (
+                <label
+                  key={m.slug}
+                  className={cn(
+                    'flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-[14px] font-medium text-obsidian transition-colors focus-within:ring-2 focus-within:ring-primary-500/30',
+                    checked
+                      ? 'border-primary-500 bg-primary-50'
+                      : 'border-neutral-300 bg-surface hover:border-primary-300',
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    name="services"
+                    value={m.name}
+                    checked={checked}
+                    onChange={() => toggleService(m.name)}
+                    className="sr-only"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border',
+                      checked
+                        ? 'border-primary-500 bg-primary-500 text-surface'
+                        : 'border-neutral-300 bg-surface',
+                    )}
+                  >
+                    {checked ? <Check size={13} strokeWidth={3} aria-hidden="true" /> : null}
+                  </span>
+                  {m.name}
+                </label>
+              );
+            })}
+          </div>
+          {servicesError ? (
+            <p id="services-error" className="mt-1.5 text-[12px] font-medium text-error-600">
+              Choose at least one service.
+            </p>
+          ) : null}
+        </fieldset>
+      ) : null}
+
       <div className="grid gap-5 md:grid-cols-2">
         <Field
           label="Full name"
@@ -188,18 +262,22 @@ export function ContactForm(): JSX.Element {
           htmlFor="message"
           className="block text-[12px] font-semibold uppercase tracking-widest text-obsidian"
         >
-          How can we help?
+          {isQuote ? 'Anything else? (optional)' : 'How can we help?'}
         </label>
         <textarea
           id="message"
           name="message"
-          rows={5}
-          required
-          aria-required="true"
+          rows={isQuote ? 3 : 5}
+          required={!isQuote}
+          aria-required={!isQuote}
           value={values.message}
           onChange={(e) => setField('message', e.target.value)}
           onBlur={() => handleBlur('message')}
-          placeholder="A few words about your clinic size, current missed-call problem, and what you want to solve."
+          placeholder={
+            isQuote
+              ? 'Number of clinics, doctors, or the software you use today.'
+              : 'A few words about your clinic and what you want to solve.'
+          }
           aria-invalid={Boolean(touched.message && errors.message)}
           aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
           className={cn(
@@ -235,7 +313,7 @@ export function ContactForm(): JSX.Element {
             status === 'submitting' && 'animate-pulse',
           )}
         >
-          {status === 'submitting' ? 'Sending…' : 'Send message'}
+          {status === 'submitting' ? 'Sending…' : isQuote ? 'Get my quote' : 'Send message'}
           {status === 'submitting' ? null : (
             <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
           )}

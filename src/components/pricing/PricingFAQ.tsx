@@ -12,40 +12,36 @@ type QA = {
 
 const FAQS: readonly QA[] = [
   {
-    q: 'Do I need a credit card for the free trial?',
-    a: 'No. You get 14 days without entering payment details. Add a card only when you decide to continue.',
+    q: 'How is my price worked out?',
+    a: 'Plans start at ₹999 a month. The price goes up with each service you add and with the number of clinics you have. Choose your services in the form on this page and we will send you the total before you pay anything.',
   },
   {
-    q: 'What’s the difference between the plans?',
-    a: 'Solo (₹7,499/month) covers one clinic with 150 included calls a month. Growth (₹22,497/month) covers up to three clinics with 450 included calls, a multi-clinic dashboard, and priority support. Enterprise is custom for hospital chains with 4+ locations. Every plan includes the free CRM, WhatsApp recovery, calendar sync, and all 12 Indian languages.',
+    q: 'How much is the AI Receptionist?',
+    a: '₹7,499 a month for one clinic. It includes 150 answered calls a month, appointment booking, WhatsApp reminders, a CRM to track every patient, and all 12 languages. After 150 calls it costs ₹7 per minute. Calls that do not connect are not counted.',
+  },
+  {
+    q: 'Can I add or remove services later?',
+    a: 'Yes. Start with one and add more when you need them. We confirm the new monthly price before anything changes.',
+  },
+  {
+    q: 'What if I have more than one clinic?',
+    a: 'Tell us how many locations you have when you ask for a quote. We price the setup for all of them together.',
   },
   {
     q: 'Can I pay quarterly or yearly?',
-    a: 'Yes. Pick monthly, 3-month, or 12-month billing — longer terms cost less per month. Solo is ₹7,499/month, ₹20,999 for 3 months, or ₹81,999 for 12 months. Growth is ₹22,497/month, ₹62,997 for 3 months, or ₹2,45,997 for 12 months. Your included call allowance is unchanged (150/month on Solo, 450 on Growth); after that it’s ₹7 per minute.',
+    a: 'Yes. You can pay every month, every 3 months or once a year. Longer periods cost less per month, and your quote will show each option.',
   },
   {
-    q: 'What counts toward my included calls?',
-    a: 'Any call our AI answers on your behalf counts toward your monthly included allowance (150 on Solo, 450 on Growth). Calls that don’t connect (invalid number, no answer from the patient) don’t count.',
-  },
-  {
-    q: 'What happens after I use my included calls?',
-    a: 'You’re billed ₹7 per minute for calls beyond your included allowance — only for what you actually use. Usage and the running total are visible in your dashboard, so there are no surprises. Enterprise plans include unlimited calls.',
-  },
-  {
-    q: 'Is the CRM really free?',
-    a: 'Yes. The CRM to capture and track every patient is included in every plan at no extra cost.',
+    q: 'Do I need a credit card for the free trial?',
+    a: 'No. You can try Engageo for 14 days without entering payment details. If you do not subscribe, the service pauses and you are not charged.',
   },
   {
     q: 'Are WhatsApp conversation charges included in the price?',
-    a: 'No — Meta charges a per-conversation fee (typically ₹0.35–₹0.85 per conversation, depending on category). We pass this through at cost with full transparency in your dashboard. Typical clinics spend ₹300–₹900/month on conversation fees.',
-  },
-  {
-    q: 'What happens after the 14-day trial?',
-    a: 'You enter payment details to keep the recoveries flowing. If you do not subscribe, the service pauses automatically — no auto-billing, no surprise charges.',
+    a: 'No. Meta charges a fee per conversation (typically ₹0.35–₹0.85, depending on category). We pass it on at cost and show it in your dashboard.',
   },
   {
     q: 'Is there a setup fee?',
-    a: 'No. Onboarding, template configuration, and go-live support are all included. You pay for your plan, any call minutes beyond your included allowance, and WhatsApp conversation costs.',
+    a: 'No. Onboarding, template setup and go-live support are included.',
   },
 ];
 

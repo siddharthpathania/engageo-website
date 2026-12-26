@@ -43,7 +43,7 @@ const FAQS: readonly QA[] = [
   },
   {
     q: 'Is there a free trial, and what does pricing look like?',
-    a: 'Three plans by clinic size, each with a 14-day free trial — no setup fees, no contracts. Solo (1 clinic) is ₹7,499/month with 150 included calls; Growth (up to 3 clinics) is ₹22,497/month with 450 included calls; Enterprise (4+ locations) is custom. After your included calls it’s ₹7 per minute. Every plan includes a free CRM, WhatsApp recovery and reminders, and calendar sync — monthly, quarterly, or yearly billing (longer terms cost less per month).',
+    a: 'Plans start at ₹999 a month, and the price goes up with each service you add. The AI Receptionist is ₹7,499 a month for one clinic, with 150 calls included and ₹7 per minute after that. There is a 14-day free trial. Choose the services you need on our Pricing page and we will send you the total.',
   },
   {
     q: 'How do I book a demo or get a free missed-call audit?',

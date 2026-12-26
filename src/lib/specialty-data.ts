@@ -9,7 +9,7 @@
  *     AWS Mumbai hosting, DPDP-aligned).
  *   - Patient-behaviour copy stays qualitative — no invented
  *     percentages, industry averages, or specialty case-study numbers.
- *   - Pricing mirrors PRICING_TIERS in constants.ts.
+ *   - Pricing mirrors RECEPTIONIST_PRICE in constants.ts.
  * ──────────────────────────────────────────────────────────────────
  */
 

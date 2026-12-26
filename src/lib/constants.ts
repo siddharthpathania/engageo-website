@@ -66,7 +66,7 @@ export const MAIN_NAV: readonly NavLink[] = [
   {
     label: 'Pricing',
     href: '/#pricing',
-    description: 'Solo, Growth, and Enterprise — from ₹7,499/month.',
+    description: 'From ₹999 a month. Pay for the services you use.',
   },
   {
     label: 'FAQ',
@@ -228,56 +228,16 @@ export const KEY_METRICS = [
   { label: 'Guarantee',         value: '15 bookings', hint: 'first 30 days' },
 ] as const;
 
-// ─── Pricing tiers ───────────────────────────────────────────────
+// ─── Pricing ─────────────────────────────────────────────────────
 
-export type PricingTier = {
-  id: 'solo' | 'growth' | 'enterprise';
-  name: string;
-  label: string;
-  price: number | null;
-  priceLabel: string;
-  cadence: string;
-  addOn?: string;
-  description: string;
-  featured?: boolean;
-};
+/** Lowest monthly price. The total goes up with each service a clinic adds. */
+export const STARTING_PRICE_LABEL = '\u20B9999';
 
-export const PRICING_TIERS: readonly PricingTier[] = [
-  {
-    id: 'solo',
-    name: 'Solo',
-    label: '1 clinic',
-    price: 7_499,
-    priceLabel: '\u20B97,499',
-    cadence: '/ month',
-    addOn: '150 calls included, then \u20B97/min',
-    description:
-      'For a single clinic. Every missed call gets answered, the appointment lands in your calendar, and a free CRM tracks every patient.',
-  },
-  {
-    id: 'growth',
-    name: 'Growth',
-    label: 'Up to 3 clinics',
-    price: 22_497,
-    priceLabel: '\u20B922,497',
-    cadence: '/ month',
-    addOn: '450 calls included, then \u20B97/min',
-    description:
-      'For multi-doctor clinics and small chains. Up to three clinic numbers, a shared multi-clinic dashboard, and priority support.',
-    featured: true,
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    label: 'Hospital chains \u00B7 4+ locations',
-    price: null,
-    priceLabel: 'Custom',
-    cadence: '',
-    addOn: 'Unlimited calls & locations',
-    description:
-      'For chains expanding across cities: unlimited locations and calls, HMS/PMS integration, a dedicated success manager, and an SLA.',
-  },
-] as const;
+/** AI Receptionist, one clinic. */
+export const RECEPTIONIST_PRICE = {
+  monthly: 7_499,
+  label: '\u20B97,499',
+} as const;
 
 // ─── Clinic verticals we serve ───────────────────────────────────
 
